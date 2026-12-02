@@ -1,0 +1,21 @@
+class Solution {
+    public int[] shuffle(int[] nums, int n) 
+    {
+        int Arr[] = new int[2 * n];
+        int iCnt1 = 0;
+        int iCnt2 = 1;
+        
+        for(int i = 0; i < n; i++)
+        {
+            Arr[iCnt1] = nums[i];
+            iCnt1 = iCnt1 + 2;
+        }
+
+        for(int j = n; j < nums.length; j++)
+        {
+            Arr[iCnt2] = nums[j];
+            iCnt2 = iCnt2 + 2;
+        }
+        return Arr;
+    }
+}
