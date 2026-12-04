@@ -1,0 +1,18 @@
+
+struct ListNode *getIntersectionNode(struct ListNode *headA, struct ListNode *headB) {
+    struct ListNode *fast=headA;
+    struct ListNode *slow=headB;
+    while(fast!=slow){
+        if(fast==NULL){
+            fast=headB;//after completing the fast list it will switch to slow list for travel
+        }else{
+            fast=fast->next;
+        }
+        if(slow==NULL){
+            slow=headA;//after completing the slow list it will switch to fast list for travel
+        }else{
+            slow=slow->next;
+        }
+    }
+    return fast;
+}
